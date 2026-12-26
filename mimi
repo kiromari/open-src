@@ -1,4 +1,3 @@
-return function(ProjectRuntime)
 local Players = game:GetService("Players")
 local UserInput = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -3554,19 +3553,7 @@ ApplyIcon = function(Image, Name)
     return true
 end
 
-ProjectRuntime.Task.spawn(function()
-    local Ok, Module = ProjectRuntime.ProtectedCall(function()
-        local Source = game:HttpGet(
-            "https://raw.githubusercontent.com/notpoiu/lucide-roblox-direct/d64d9e669ba2b9aad9491dbbf6a8443b3ffd173d/source.lua"
-        )
-        local Chunk, Problem = loadstring(
-            "local isfile, isfolder, makefolder, readfile, writefile, getcustomasset, listfiles, delfolder\n" .. Source
-        )
-        ProjectRuntime.Check(Chunk, Problem)
-        return Chunk()
-    end)
-    
-end)
+
 
 local CursorState = { bound = false, linoria = false }
 local function HidElinorIA()
@@ -3577,7 +3564,7 @@ local function HidElinorIA()
         CursorState.outline.Visible = false
     end
 end
-Library.ShowCursorBinding = "Cursor_" .. HttpService:GenerateGUID(false)
+Library.ShowCursorBinding = "KiroCursor_" .. HttpService:GenerateGUID(false)
 Library.OriginalMouseIconEnabled = UserInput.MouseIconEnabled
 if RunService:IsStudio() then
     Library.IsMobile = UserInput.TouchEnabled and not UserInput.MouseEnabled
@@ -4310,7 +4297,7 @@ local function ListJSON(Folder)
 end
 
 local SaveManager = {}
-SaveManager.Folder = "Settings"
+SaveManager.Folder = "WineSettings"
 SaveManager.Ignore = {}
 SaveManager.Library = Library
 SaveManager.AutoSave = false
@@ -5665,8 +5652,8 @@ function Library.BuildKeybindSection(Self, Section, Window)
     end)
 end
 
-Library.SaveManager:SetFolder("LibrarySettings")
-Library.ThemeManager:SetFolder("LibrarySettings")
+Library.SaveManager:SetFolder("SaveSettings")
+Library.ThemeManager:SetFolder("ThemeSettings")
 Library.FileStorageAvailable = true
 local LayoutOrders = setmetatable({}, {__mode = "k"})
 function Library.AssignLayoutOrder(Object, Parent)
@@ -5683,4 +5670,3 @@ function Library.GetTextFont(Self, Name)
     return LoadFontFace(Name)
 end
 return Library
-end
